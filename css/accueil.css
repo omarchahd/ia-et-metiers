@@ -1,25 +1,37 @@
 /* =========================================================
    accueil.css : feuille de style de la page d'accueil
    Mini-projet Programmation Web 1 : IA et Métiers
+   Thème : magazine (papier crème) + couleurs vives + bandeaux sombres
    ========================================================= */
+
+
+/* ---------- 0. POLICE PERSONNALISÉE (@font-face) ---------- */
+
+@font-face {
+    font-family: "Titres";
+    src: url("../fonts/PlayfairDisplay-VariableFont_wght.ttf");
+}
 
 
 /* ---------- 1. RÉGLAGES GÉNÉRAUX ---------- */
 
-/* Sélecteur universel : on enlève les marges par défaut du navigateur */
 * {
     margin: 0;
     padding: 0;
 }
 
 body {
-    font-family: Arial, Helvetica, sans-serif;
-    background-color: #0b1120;
-    color: #e2e8f0;
-    line-height: 1.6;
+    font-family: Georgia, "Times New Roman", serif;
+    background-color: #f6f1e7;     /* couleur papier */
+    color: #1c1a17;                /* couleur encre */
+    line-height: 1.7;
 }
 
-/* Les images ne dépassent jamais de leur boîte */
+/* Tous les titres utilisent la police personnalisée */
+h1, h2, h3 {
+    font-family: "Titres", Georgia, serif;
+}
+
 img {
     max-width: 100%;
 }
@@ -31,15 +43,24 @@ header {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    gap: 20px;
-    padding: 50px 20px;
+    gap: 18px;
+    padding: 30px 20px 45px;
     text-align: center;
-    background-color: #111a2e;
-    border-bottom: 3px solid #22d3ee;
+    background-color: #1b1726;
+    color: #f6f1e7;
+    border-bottom: 6px solid #ea580c;
 }
 
-/* Logo : image + nom du site côte à côte */
+/* Pseudo-élément ::before : la petite ligne "édition" comme en haut d'un journal */
+header::before {
+    content: "Édition spéciale · Programmation Web 1 · 2026";
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.75em;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #fb923c;
+}
+
 .logo {
     display: flex;
     align-items: center;
@@ -47,50 +68,51 @@ header {
 }
 
 .logo img {
-    width: 60px;
-    height: 60px;
+    width: 58px;
+    height: 58px;
     border-radius: 50%;
-    border: 2px solid #22d3ee;
+    border: 3px solid #a78bfa;
     animation: flotter 3s infinite;
 }
 
 .logo span {
-    font-size: 1.6em;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1.3em;
     font-weight: bold;
-    letter-spacing: 2px;
+    letter-spacing: 4px;
     text-transform: uppercase;
 }
 
-/* Sélecteur descendant : le <strong> qui est dans .logo */
+/* Sélecteur descendant */
 .logo strong {
-    color: #22d3ee;
+    color: #fb923c;
 }
 
-/* Sélecteur enfant direct (>) : le h1 enfant de .banniere-texte */
+/* Sélecteur enfant direct (>) */
 .banniere-texte > h1 {
-    font-size: 2.4em;
+    font-size: 3.2em;
+    line-height: 1.15;
     color: #ffffff;
-    text-shadow: 0 0 15px rgba(34, 211, 238, 0.6);
-    animation: apparition 1.5s;
+    animation: apparition 1.2s;
 }
 
-/* Sélecteur adjacent (+) : le paragraphe qui suit directement le h1 */
+/* Sélecteur adjacent (+) */
 h1 + p {
-    margin-top: 10px;
-    font-size: 1.1em;
+    margin-top: 12px;
+    font-size: 1.15em;
     font-style: italic;
-    color: #94a3b8;
+    color: #c9c2d6;
 }
 
 
 /* ---------- 3. MENU DE NAVIGATION (Flexbox) ---------- */
 
 nav {
-    position: sticky;      /* le menu reste visible en haut quand on fait défiler */
+    position: sticky;
     top: 0;
     z-index: 10;
-    background-color: rgba(11, 17, 32, 0.95);
-    border-bottom: 1px solid #1e293b;
+    background-color: #f6f1e7;
+    border-bottom: 4px double #1c1a17;   /* double trait, style journal */
 }
 
 nav ul {
@@ -102,23 +124,27 @@ nav ul {
 
 nav a {
     display: block;
-    padding: 16px 22px;
-    color: #e2e8f0;
-    text-decoration: none;
+    padding: 15px 22px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.85em;
     font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #1c1a17;
+    text-decoration: none;
     transition: color 0.3s, background-color 0.3s;
 }
 
-/* Pseudo-classe :hover : au survol de la souris */
+/* Pseudo-classe :hover */
 nav a:hover {
-    color: #0b1120;
-    background-color: #22d3ee;
+    color: #ffffff;
+    background-color: #6d28d9;
 }
 
-/* Sélecteur de classe combiné : le lien de la page courante */
+/* Élément + classe : le lien de la page courante */
 nav a.actif {
-    color: #22d3ee;
-    border-bottom: 3px solid #22d3ee;
+    color: #ea580c;
+    border-bottom: 3px solid #ea580c;
 }
 
 
@@ -126,21 +152,21 @@ nav a.actif {
 
 section {
     max-width: 1100px;
-    margin: 50px auto;
+    margin: 55px auto;
     padding: 0 20px;
 }
 
 section h2 {
-    font-size: 1.8em;
-    margin-bottom: 25px;
-    padding-left: 15px;
-    border-left: 5px solid #22d3ee;
+    font-size: 2.2em;
+    margin-bottom: 28px;
+    padding-bottom: 8px;
+    border-bottom: 3px solid #1c1a17;
 }
 
-/* Pseudo-élément ::before : ajoute un symbole avant chaque titre h2 */
+/* Pseudo-élément ::before : une pastille colorée devant chaque titre */
 section h2::before {
-    content: "» ";
-    color: #22d3ee;
+    content: "● ";
+    color: #ea580c;
 }
 
 
@@ -148,49 +174,59 @@ section h2::before {
 
 .conteneur {
     display: flex;
-    gap: 25px;
+    gap: 30px;
     align-items: flex-start;
 }
 
 article {
-    flex: 3;               /* l'article prend 3 parts de la largeur */
-    padding: 25px;
-    background-color: #131c31;
-    border-radius: 12px;
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+    flex: 3;
+    padding: 28px;
+    background-color: #fffdf8;
+    border: 2px solid #1c1a17;
+    border-top: 8px solid #6d28d9;
+    box-shadow: 8px 8px 0 #1c1a17;      /* ombre "imprimée", sans flou */
 }
 
 aside {
-    flex: 1;               /* l'aside prend 1 part de la largeur */
+    flex: 1;
     padding: 25px;
-    background-color: #131c31;
-    border-radius: 12px;
-    border-top: 4px solid #22d3ee;
+    background-color: #1b1726;
+    color: #f6f1e7;
+    border: 2px solid #1c1a17;
+    box-shadow: 8px 8px 0 #ea580c;
 }
 
-article h3,
-aside h3 {
-    color: #22d3ee;
+article h3 {
+    font-size: 1.6em;
     margin-bottom: 15px;
+    color: #6d28d9;
+}
+
+aside h3 {
+    font-size: 1.4em;
+    margin-bottom: 10px;
+    color: #fb923c;
 }
 
 article p {
-    margin-bottom: 15px;
+    margin-bottom: 16px;
     text-align: justify;
 }
 
-/* Pseudo-élément ::first-letter : la première lettre du 1er paragraphe */
+/* Lettrine : la première lettre du 1er paragraphe, comme dans un magazine */
 figure + p::first-letter {
-    font-size: 2em;
-    font-weight: bold;
-    color: #22d3ee;
+    float: left;
+    margin: 6px 10px 0 0;
+    font-family: "Titres", Georgia, serif;
+    font-size: 3.6em;
+    line-height: 0.8;
+    color: #ea580c;
 }
 
-/* Image avec zoom au survol */
 figure {
-    margin-bottom: 20px;
+    margin-bottom: 22px;
     overflow: hidden;
-    border-radius: 10px;
+    border: 2px solid #1c1a17;
 }
 
 figure img {
@@ -200,37 +236,42 @@ figure img {
 }
 
 figure img:hover {
-    transform: scale(1.1);
+    transform: scale(1.08);
 }
 
 figcaption {
-    padding: 8px;
-    text-align: center;
-    font-size: 0.9em;
-    font-style: italic;
-    color: #94a3b8;
-    background-color: #0f172a;
+    padding: 8px 12px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.8em;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #f6f1e7;
+    background-color: #1c1a17;
 }
 
 mark {
-    background-color: #22d3ee;
-    color: #0b1120;
-    padding: 0 4px;
-    border-radius: 3px;
+    padding: 0 5px;
+    background-color: #fde047;
+    color: #1c1a17;
 }
 
-/* Sélecteur d'attribut : les abréviations qui ont un attribut title */
+/* Sélecteur d'attribut */
 abbr[title] {
-    color: #22d3ee;
+    color: #6d28d9;
     font-weight: bold;
 }
 
 .citation {
-    padding: 15px 20px;
-    border-left: 4px solid #fbbf24;
-    background-color: rgba(251, 191, 36, 0.08);
-    border-radius: 0 8px 8px 0;
-    color: #fde68a;
+    margin-top: 10px;
+    padding: 18px 22px;
+    font-family: "Titres", Georgia, serif;
+    font-size: 1.15em;
+    background-color: #ffedd5;
+    border-left: 6px solid #ea580c;
+}
+
+.citation cite {
+    color: #1c1a17;
 }
 
 aside ul {
@@ -238,11 +279,11 @@ aside ul {
 }
 
 aside li {
-    padding: 10px 0;
-    border-bottom: 1px dashed #334155;
+    padding: 12px 0;
+    border-bottom: 1px dashed #4b4560;
 }
 
-/* Pseudo-classe :last-child : pas de bordure sous le dernier élément */
+/* Pseudo-classe :last-child */
 aside li:last-child {
     border-bottom: none;
 }
@@ -252,42 +293,54 @@ aside li::before {
     color: #34d399;
 }
 
+/* Dans l'aside sombre, les mots en gras sont colorés */
+aside strong,
+aside abbr[title] {
+    color: #a78bfa;
+}
+
 
 /* ---------- 6. TABLEAU DES CATÉGORIES ---------- */
 
 table {
     width: 100%;
     border-collapse: collapse;
-    background-color: #131c31;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+    background-color: #fffdf8;
+    border: 2px solid #1c1a17;
+    box-shadow: 8px 8px 0 #6d28d9;
 }
 
 caption {
     padding: 10px;
     font-style: italic;
-    color: #94a3b8;
+    color: #6b645a;
 }
 
 thead th {
     padding: 15px;
-    background-color: #22d3ee;
-    color: #0b1120;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.8em;
+    letter-spacing: 2px;
     text-transform: uppercase;
-    font-size: 0.9em;
+    background-color: #1b1726;
+    color: #f6f1e7;
 }
 
 tbody th,
 tbody td {
-    padding: 15px;
-    border-bottom: 1px solid #1e293b;
+    padding: 16px;
+    border-bottom: 1px solid #d8cfbf;
     text-align: left;
 }
 
-/* Une ligne sur deux un peu plus claire */
+tbody th {
+    font-family: "Titres", Georgia, serif;
+    font-size: 1.1em;
+}
+
+/* :nth-child(even) : une ligne sur deux */
 tbody tr:nth-child(even) {
-    background-color: #17223a;
+    background-color: #f3ecdf;
 }
 
 tbody tr {
@@ -295,40 +348,45 @@ tbody tr {
 }
 
 tbody tr:hover {
-    background-color: #1e2b47;
+    background-color: #ede4f7;
 }
 
-/* Une couleur par catégorie (bordure gauche) */
+/* Une couleur par catégorie */
 tr.disparition th {
-    border-left: 6px solid #f87171;
-    color: #f87171;
+    border-left: 8px solid #ea580c;
+    color: #ea580c;
 }
 
 tr.transformation th {
-    border-left: 6px solid #fbbf24;
-    color: #fbbf24;
+    border-left: 8px solid #6d28d9;
+    color: #6d28d9;
 }
 
 tr.emergence th {
-    border-left: 6px solid #34d399;
-    color: #34d399;
+    border-left: 8px solid #059669;
+    color: #059669;
 }
 
 /* Bouton "Découvrir" */
 td a {
     display: inline-block;
-    padding: 8px 16px;
-    border: 2px solid #22d3ee;
-    border-radius: 20px;
-    color: #22d3ee;
-    text-decoration: none;
+    padding: 8px 18px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.85em;
     font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #1c1a17;
+    text-decoration: none;
+    border: 2px solid #1c1a17;
+    border-radius: 30px;
     transition: transform 0.3s, background-color 0.3s, color 0.3s;
 }
 
 td a:hover {
-    background-color: #22d3ee;
-    color: #0b1120;
+    background-color: #ea580c;
+    border-color: #ea580c;
+    color: #ffffff;
     transform: translateX(5px);
 }
 
@@ -340,17 +398,19 @@ footer {
     flex-wrap: wrap;
     justify-content: space-around;
     gap: 30px;
-    margin-top: 60px;
+    margin-top: 70px;
     padding: 40px 20px 20px;
-    background-color: #111a2e;
-    border-top: 3px solid #22d3ee;
+    background-color: #1b1726;
+    color: #f6f1e7;
+    border-top: 6px solid #6d28d9;
 }
 
 footer h4 {
-    color: #22d3ee;
     margin-bottom: 12px;
+    font-family: Arial, Helvetica, sans-serif;
+    letter-spacing: 2px;
     text-transform: uppercase;
-    letter-spacing: 1px;
+    color: #fb923c;
 }
 
 footer ul {
@@ -362,31 +422,30 @@ footer li {
 }
 
 footer a {
-    color: #cbd5e1;
+    color: #e9e2d4;
     text-decoration: none;
     transition: color 0.3s;
 }
 
 footer a:hover {
-    color: #22d3ee;
+    color: #a78bfa;
     text-decoration: underline;
 }
 
-/* Sélecteur d'attribut : les liens dont l'adresse commence par "https" */
+/* Sélecteur d'attribut : liens qui commencent par "https" */
 footer a[href^="https"]::after {
     content: " ↗";
     font-size: 0.8em;
 }
 
 footer p {
-    color: #94a3b8;
+    color: #c9c2d6;
 }
 
-/* La ligne copyright occupe toute la largeur, en bas */
 .copyright {
     width: 100%;
     padding-top: 15px;
-    border-top: 1px solid #1e293b;
+    border-top: 1px solid #3a3450;
     text-align: center;
     font-size: 0.85em;
 }
@@ -394,7 +453,6 @@ footer p {
 
 /* ---------- 8. ANIMATIONS (@keyframes) ---------- */
 
-/* Le titre apparaît en descendant */
 @keyframes apparition {
     0% {
         opacity: 0;
@@ -406,7 +464,6 @@ footer p {
     }
 }
 
-/* Le logo flotte doucement de haut en bas, à l'infini */
 @keyframes flotter {
     0% {
         transform: translateY(0);
@@ -422,42 +479,46 @@ footer p {
 
 /* ---------- 9. RESPONSIVE (media queries) ---------- */
 
-/* Tablettes et petits écrans : moins de 800px */
+/* Tablettes : moins de 800px */
 @media screen and (max-width: 800px) {
     .conteneur {
-        flex-direction: column;   /* l'aside passe SOUS l'article */
+        flex-direction: column;
+    }
+
+    .banniere-texte > h1 {
+        font-size: 2.3em;
+    }
+
+    nav a {
+        padding: 12px 14px;
+    }
+}
+
+/* Téléphones : moins de 600px */
+@media screen and (max-width: 600px) {
+    nav {
+        position: static;
+    }
+
+    nav ul {
+        flex-direction: column;
+        text-align: center;
     }
 
     .banniere-texte > h1 {
         font-size: 1.8em;
     }
 
-    nav a {
-        padding: 12px 14px;
-        font-size: 0.9em;
-    }
-}
-
-/* Téléphones : moins de 600px */
-@media screen and (max-width: 600px) {
-    nav ul {
-        flex-direction: column;   /* le menu s'affiche en colonne */
-        text-align: center;
-    }
-
-    nav {
-        position: static;         /* le menu ne reste plus collé en haut */
-    }
-
-    .banniere-texte > h1 {
-        font-size: 1.4em;
-    }
-
     section h2 {
-        font-size: 1.3em;
+        font-size: 1.6em;
     }
 
-    /* Le tableau devient défilable horizontalement */
+    article,
+    aside,
+    table {
+        box-shadow: 5px 5px 0 #1c1a17;
+    }
+
     #categories {
         overflow-x: auto;
     }
